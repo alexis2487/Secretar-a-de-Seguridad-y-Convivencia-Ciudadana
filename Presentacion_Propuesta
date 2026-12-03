@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta de Proyecto | Secretaría de Seguridad y Convivencia Ciudadana de Villavicencio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy-950: #0a192f;
+      --navy-900: #0f2744;
+      --navy-800: #163a63;
+      --blue-700: #1d4ed8;
+      --blue-100: #dbeafe;
+      --teal-700: #0f766e;
+      --teal-50: #f0fdfa;
+      --amber-800: #92400e;
+      --amber-50: #fffbeb;
+      --indigo-700: #3730a3;
+      --indigo-50: #eef2ff;
+      --surface-page: #eef2f7;
+      --surface-card: #ffffff;
+      --surface-muted: #f8fafc;
+      --border-subtle: #cbd5e1;
+      --border-strong: #64748b;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-on-dark: #f8fafc;
+      --focus-ring: #be123c;
+      --radius-lg: 1rem;
+      --radius-md: 0.65rem;
+      --shadow-card: 0 10px 28px -8px rgb(15 23 42 / 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background-color: var(--surface-page);
+      min-block-size: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 1000;
+      padding: 0.6rem 1rem;
+      background: var(--navy-900);
+      color: var(--text-on-dark);
+      border-radius: 0.4rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    :where(a:any-link, button, [tabindex="0"], summary):focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Top Chrome */
+    .deck-header {
+      background-color: var(--navy-900);
+      color: var(--text-on-dark);
+      border-block-end: 3px solid var(--blue-700);
+      padding-block: 0.65rem;
+      padding-inline: clamp(0.75rem, 2.5vw, 2rem);
+    }
+
+    .deck-header-inner {
+      max-inline-size: 1320px;
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background-color: #1e3a5f;
+      border: 1px solid #93c5fd;
+      color: #eff6ff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-chrome {
+      min-block-size: 2.35rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 0.45rem;
+      border: 1px solid #94a3b8;
+      background-color: #163254;
+      color: #ffffff;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-chrome:hover {
+      background-color: #1e426d;
+    }
+
+    .btn-chrome[aria-expanded="true"] {
+      background-color: #ffffff;
+      color: var(--navy-900);
+      border-color: #ffffff;
+    }
+
+    /* Main Stage */
+    .deck-main {
+      max-inline-size: 1320px;
+      inline-size: 100%;
+      margin-inline: auto;
+      padding: clamp(0.85rem, 2vw, 1.5rem);
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .slide {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: clamp(1.25rem, 2.5vw, 2.35rem);
+      min-block-size: min(640px, 76dvh);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 1.15rem;
+    }
+
+    .slide[hidden] {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .slide.is-animating {
+        animation: slide-fade 0.18s ease-out;
+      }
+      @keyframes slide-fade {
+        from { opacity: 0.94; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    /* Cover Slide */
+    .slide-cover {
+      background: linear-gradient(135deg, #0a192f 0%, #163a63 68%, #1e4e8c 100%);
+      color: #ffffff;
+      border-color: var(--navy-950);
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .slide-cover .eyebrow {
+      background-color: rgb(255 255 255 / 0.14);
+      color: #e0f2fe;
+      border-color: #7dd3fc;
+    }
+
+    .cover-title {
+      margin: 0;
+      font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+      line-height: 1.16;
+      text-wrap: balance;
+      color: #ffffff;
+      max-inline-size: 24ch;
+    }
+
+    .cover-subtitle {
+      margin-block: 0.85rem 0;
+      font-size: clamp(1.02rem, 0.92rem + 0.45vw, 1.26rem);
+      color: #dbeafe;
+      max-inline-size: 62ch;
+      text-wrap: pretty;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-block-start: 1.4rem;
+    }
+
+    .cover-meta-card {
+      background-color: rgb(15 23 42 / 0.42);
+      border: 1px solid rgb(191 219 254 / 0.42);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+    }
+
+    .cover-meta-label {
+      margin: 0 0 0.25rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #bae6fd;
+      font-weight: 700;
+    }
+
+    .cover-meta-value {
+      margin: 0;
+      font-size: 0.96rem;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Slide Header */
+    .slide-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.6rem;
+      border-block-end: 2px solid #e2e8f0;
+      padding-block-end: 0.75rem;
+    }
+
+    .slide-cover .slide-top {
+      border-block-end-color: rgb(255 255 255 / 0.2);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.35rem;
+      background-color: var(--blue-100);
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .slide-num-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .slide-cover .slide-num-badge {
+      color: #cbd5e1;
+    }
+
+    .slide-title {
+      margin: 0.35rem 0 0;
+      font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.85rem);
+      line-height: 1.22;
+      color: var(--navy-900);
+      text-wrap: balance;
+    }
+
+    .slide-lead {
+      margin: 0.35rem 0 0;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-inline-size: 78ch;
+      text-wrap: pretty;
+    }
+
+    .slide-body {
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .slide-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-block-start: 1px solid #e2e8f0;
+      padding-block-start: 0.65rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .slide-cover .slide-footer-bar {
+      border-block-start-color: rgb(255 255 255 / 0.2);
+      color: #cbd5e1;
+    }
+
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 0.95rem;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 0.85rem;
+    }
+
+    .card {
+      background-color: var(--surface-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      display: grid;
+      gap: 0.45rem;
+      align-content: start;
+    }
+
+    .card-accent-navy { border-inline-start: 5px solid var(--navy-900); }
+    .card-accent-blue { border-inline-start: 5px solid var(--blue-700); }
+    .card-accent-teal { border-inline-start: 5px solid var(--teal-700); background-color: var(--teal-50); }
+    .card-accent-amber { border-inline-start: 5px solid var(--amber-800); background-color: var(--amber-50); }
+    .card-accent-indigo { border-inline-start: 5px solid var(--indigo-700); background-color: var(--indigo-50); }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.3;
+      color: var(--navy-900);
+      text-wrap: balance;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      text-wrap: pretty;
+    }
+
+    .compact-list {
+      margin: 0;
+      padding-inline-start: 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .compact-list li {
+      text-wrap: pretty;
+    }
+
+    .tag-code {
+      display: inline-block;
+      padding: 0.08rem 0.42rem;
+      border-radius: 0.3rem;
+      background-color: #e2e8f0;
+      border: 1px solid #94a3b8;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .callout-box {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid #93c5fd;
+      border-inline-start: 5px solid var(--blue-700);
+      background-color: #eff6ff;
+      font-size: 0.91rem;
+      color: var(--navy-950);
+    }
+
+    .callout-box strong {
+      color: var(--navy-900);
+    }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .kpi-box {
+      background-color: var(--navy-900);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.95rem;
+      border: 1px solid var(--navy-800);
+    }
+
+    .kpi-num {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #93c5fd;
+    }
+
+    .kpi-label {
+      margin: 0.25rem 0 0;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+
+    /* Tables (Modern Web Guidance responsive-table pattern) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background-color: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.87rem;
+      text-align: start;
+    }
+
+    caption {
+      text-align: start;
+      padding: 0.65rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--navy-900);
+      background-color: #f1f5f9;
+      border-block-end: 1px solid var(--border-subtle);
+    }
+
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background-color: var(--navy-900);
+      color: #ffffff;
+      padding: 0.6rem 0.75rem;
+      font-weight: 700;
+      text-wrap: balance;
+      border-block-end: 2px solid var(--navy-950);
+    }
+
+    tbody th {
+      background-color: #f8fafc;
+      color: var(--navy-900);
+      font-weight: 700;
+      padding: 0.55rem 0.75rem;
+      vertical-align: top;
+      border-block-end: 1px solid #e2e8f0;
+      border-inline-end: 1px solid #e2e8f0;
+    }
+
+    tbody td {
+      padding: 0.55rem 0.75rem;
+      vertical-align: top;
+      color: var(--text-primary);
+      border-block-end: 1px solid #e2e8f0;
+      overflow-wrap: break-word;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    @container (width < 580px) {
+      .responsive-stack, .responsive-stack thead, .responsive-stack tbody,
+      .responsive-stack tr, .responsive-stack th, .responsive-stack td {
+        display: block;
+      }
+      .responsive-stack thead {
+        display: none;
+      }
+      .responsive-stack tr {
+        margin-block-end: 0.85rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: 0.45rem;
+      }
+      .responsive-stack tbody th {
+        border-inline-end: 0;
+        background-color: #e2e8f0;
+      }
+      .responsive-stack td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--navy-900);
+      }
+    }
+
+    /* Organigram SVG Container */
+    .org-diagram-wrap {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.5rem 0.75rem;
+      overflow-x: auto;
+    }
+
+    .org-diagram-svg {
+      display: block;
+      inline-size: 100%;
+      max-inline-size: 920px;
+      margin-inline: auto;
+      min-inline-size: 700px;
+      block-size: auto;
+    }
+
+    /* Benefit Cards */
+    .benefit-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 1.85rem;
+      block-size: 1.85rem;
+      border-radius: 999px;
+      background-color: var(--navy-900);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* Speaker Notes Panel */
+    .notes-panel {
+      background-color: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-inline-start: 6px solid #b45309;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+    }
+
+    .notes-panel[hidden] {
+      display: none;
+    }
+
+    .notes-panel h3 {
+      margin: 0 0 0.4rem;
+      font-size: 0.96rem;
+      color: #78350f;
+    }
+
+    .notes-panel p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #1e293b;
+      max-inline-size: 85ch;
+    }
+
+    /* Bottom Navigation */
+    .deck-footer-nav {
+      background-color: #ffffff;
+      border-block-start: 1px solid var(--border-subtle);
+      padding-block: 0.65rem;
+      padding-inline: clamp(0.75rem, 2.5vw, 2rem);
+    }
+
+    .deck-footer-inner {
+      max-inline-size: 1320px;
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-nav {
+      min-block-size: 2.5rem;
+      min-inline-size: 2.5rem;
+      padding: 0.45rem 1rem;
+      border-radius: 0.45rem;
+      border: 1px solid var(--navy-900);
+      background-color: var(--navy-900);
+      color: #ffffff;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-nav:hover:not([aria-disabled="true"]) {
+      background-color: var(--navy-800);
+    }
+
+    .btn-nav[aria-disabled="true"] {
+      background-color: #cbd5e1;
+      border-color: #94a3b8;
+      color: #334155;
+      cursor: not-allowed;
+    }
+
+    .slide-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .pill-btn {
+      min-block-size: 2.15rem;
+      min-inline-size: 2.15rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 0.35rem;
+      border: 1px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn[aria-current="step"] {
+      background-color: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .kbd-hint {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Native Overview Dialog */
+    dialog#overview-dialog {
+      max-inline-size: min(980px, 94vw);
+      inline-size: 100%;
+      border: 2px solid var(--navy-900);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      background-color: #ffffff;
+      color: var(--text-primary);
+    }
+
+    dialog::backdrop {
+      background-color: rgb(15 23 42 / 0.65);
+    }
+
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-block-end: 1px solid var(--border-subtle);
+      padding-block-end: 0.75rem;
+      margin-block-end: 1rem;
+    }
+
+    .dialog-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--navy-900);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .overview-item {
+      text-align: start;
+      padding: 0.8rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-muted);
+      cursor: pointer;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .overview-item:hover {
+      background-color: var(--blue-100);
+      border-color: var(--blue-700);
+    }
+
+    .overview-item strong {
+      font-size: 0.82rem;
+      color: var(--blue-700);
+    }
+
+    .overview-item span {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    /* Forced Colors Mode Support */
+    @media (forced-colors: active) {
+      .slide, .card, .btn-chrome, .btn-nav, .pill-btn, .kpi-box {
+        border: 2px solid CanvasText;
+      }
+      .pill-btn[aria-current="step"] {
+        outline: 3px solid Highlight;
+      }
+    }
+
+    /* Print / PDF Export */
+    @page {
+      size: landscape;
+      margin: 10mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        display: block;
+      }
+      .deck-header, .deck-footer-nav, .notes-panel, dialog {
+        display: none !important;
+      }
+      .deck-main {
+        max-inline-size: none;
+        padding: 0;
+        display: block;
+      }
+      .slide, .slide[hidden] {
+        display: grid !important;
+        min-block-size: auto;
+        box-shadow: none;
+        break-after: page;
+        page-break-after: always;
+        margin-block-end: 1rem;
+      }
+      .slide:last-of-type {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      .slide-cover {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#presentation-stage" class="skip-link visually-hidden">Ir al contenido de la presentación</a>
+
+  <header class="deck-header">
+    <div class="deck-header-inner">
+      <div class="brand-block">
+        <span class="brand-tag">Propuesta de Proyecto</span>
+        <p class="brand-name">Secretaría de Seguridad y Convivencia Ciudadana · Villavicencio</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-chrome" id="btn-overview">Índice de láminas (10)</button>
+        <button type="button" class="btn-chrome" id="btn-notes" aria-expanded="false">Notas de exposición</button>
+        <button type="button" class="btn-chrome" id="btn-print">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="presentation-stage" class="deck-main" tabindex="-1">
+    <h1 class="visually-hidden">Presentación de Propuesta de Proyecto: Transformación a Secretaría de Seguridad y Convivencia Ciudadana de Villavicencio</h1>
+    <div id="live-announcer" class="visually-hidden" aria-live="polite"></div>
+
+    <!-- LÁMINA 1: PORTADA -->
+    <section class="slide slide-cover is-active" data-slide="1" data-title="Portada de la Propuesta de Proyecto" aria-label="Lámina 1: Portada">
+      <div class="slide-top">
+        <span class="eyebrow">Presentación de Propuesta de Proyecto · Estructura Orgánica</span>
+        <span class="slide-num-badge">Lámina 1 de 10</span>
+      </div>
+      <div class="slide-body" style="align-content: center;">
+        <div>
+          <h2 class="cover-title">Transformación a Secretaría de Seguridad y Convivencia Ciudadana</h2>
+          <p class="cover-subtitle">
+            Propuesta de proyecto institucional para evolucionar la actual Oficina de la Alta Consejería para la Seguridad Ciudadana hacia una Secretaría de Despacho en la Alcaldía de Villavicencio.
+          </p>
+        </div>
+        <div class="cover-meta-grid">
+          <div class="cover-meta-card">
+            <p class="cover-meta-label">Audiencia</p>
+            <p class="cover-meta-value">Equipo de la Alta Consejería para la Seguridad Ciudadana</p>
+          </div>
+          <div class="cover-meta-card">
+            <p class="cover-meta-label">Base normativa actual</p>
+            <p class="cover-meta-value">Decreto 1000-24-015 del 13 de enero de 2023</p>
+          </div>
+          <div class="cover-meta-card">
+            <p class="cover-meta-label">Estructura propuesta</p>
+            <p class="cover-meta-value">1 Despacho (020) · 1 Grupo Interno · 3 Direcciones (009)</p>
+          </div>
+          <div class="cover-meta-card">
+            <p class="cover-meta-label">Equipo actual</p>
+            <p class="cover-meta-value">5 cargos profesionales reubicados sin pérdida de capacidad técnica</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-bar">
+        <span>Alcaldía de Villavicencio · Propuesta de Proyecto Institucional</span>
+        <span>Base documental: Propuesta de estructura orgánica</span>
+      </div>
+    </section>
+
+    <!-- LÁMINA 2: CONTEXTO Y BRECHA -->
+    <section class="slide" data-slide="2" data-title="Contexto y Brecha Institucional" hidden aria-label="Lámina 2: Contexto y Brecha Institucional">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">1. Diagnóstico Inicial</span>
+          <h2 class="slide-title">Por qué la figura de Oficina quedó superada por la realidad operativa</h2>
+          <p class="slide-lead">Hoy la dependencia tiene rango de oficina asesora-coordinadora (Jefe de Oficina 006-02), pero en la práctica opera frentes misionales, tecnológicos y presupuestales de escala de Secretaría.</p>
+        </div>
+        <span class="slide-num-badge">Lámina 2 de 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <p class="kpi-num">006-02</p>
+            <p class="kpi-label">Cargo actual: Jefe de Oficina (nivel asesor-coordinador)</p>
+          </div>
+          <div class="kpi-box">
+            <p class="kpi-num">13 + 22</p>
+            <p class="kpi-label">13 funciones directivas y 22 tareas profesionales ejecutadas</p>
+          </div>
+          <div class="kpi-box">
+            <p class="kpi-num">3 frentes</p>
+            <p class="kpi-label">Prevención, Orden Público y Tecnología bajo un solo jefe</p>
+          </div>
+          <div class="kpi-box">
+            <p class="kpi-num">FONSET</p>
+            <p class="kpi-label">Gestión de fondos, convenios y comodatos con fuerza pública</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card card-accent-navy">
+            <h3>Lo que ya ejecuta la Oficina en la práctica</h3>
+            <ul class="compact-list">
+              <li>Formula y ejecuta el <strong>Plan Integral de Seguridad y Convivencia Ciudadana (PISCC)</strong>.</li>
+              <li>Administra el <strong>Centro de Mando y Control (CMCV)</strong>, el <strong>Observatorio OACYS</strong> y el <strong>CP3</strong>.</li>
+              <li>Gestiona los recursos del <strong>FONSET</strong>, convenios de cofinanciación y comodatos con la fuerza pública.</li>
+              <li>Sirve de enlace permanente con <strong>Policía, Ejército, CTI, Fiscalía, Control Físico y Movilidad</strong>.</li>
+            </ul>
+          </article>
+          <article class="card card-accent-blue">
+            <h3>La brecha que resuelve el proyecto</h3>
+            <p>Esa carga misional, operativa y presupuestal supera la naturaleza jurídica de una oficina asesora.</p>
+            <ul class="compact-list">
+              <li>Requiere <strong>direcciones especializadas</strong> que separen lo preventivo, lo operativo y lo tecnológico-analítico.</li>
+              <li>Exige <strong>autonomía directa para ordenar el gasto</strong>, acorde con los rubros que maneja la dependencia.</li>
+              <li>Establece una <strong>línea de mando clara</strong> bajo un Secretario de Despacho adscrito directamente al Alcalde.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="slide-footer-bar">
+        <span>Secretaría de Seguridad y Convivencia Ciudadana · Villavicencio</span>
+        <span>Fuente: Objeto y justificación del documento base</span>
+      </div>
+    </section>
+
+    <!-- LÁMINA 3: QUÉ HACE HOY LA OFICINA -->
+    <section class="slide" data-slide="3" data-title="Lo que actualmente hace la Oficina" hidden aria-label="Lámina 3: Lo que actualmente hace la Oficina">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">2. Situación Actual Detallada</span>
+          <h2 class="slide-title">Radiografía vigente: Decreto 1000-24-015 del 13 de enero de 2023</h2>
+          <p class="slide-lead"><strong>Propósito actual (p. 138):</strong> Dirigir las políticas y estrategias para prevenir y combatir delitos y violencias, coordinar operativamente los organismos de seguridad y articular la Política Nacional con el PISCC y el Plan de Desarrollo.</p>
+        </div>
+        <span class="slide-num-badge">Lámina 3 de 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-actual">
+          <table class="responsive-stack">
+            <caption id="cap-actual">Funciones actuales del Jefe de Oficina (F1–F13, p. 138) y tareas de los 5 cargos profesionales (pp. 162, 264, 266 y 268)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Frente operativo actual</th>
+                <th scope="col">Funciones del Jefe de Oficina (F1–F13)</th>
+                <th scope="col">Tareas de los 5 profesionales actuales (22 tareas)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Política pública, PISCC y comunidad</th>
+                <td data-label="Funciones Jefe">
+                  <strong>F1:</strong> Planes/proyectos de prevención y control con comunidad · <strong>F5:</strong> Prevención de delitos y convivencia · <strong>F7:</strong> Derechos civiles y vida, honra y bienes · <strong>F9:</strong> Elaborar, implementar y evaluar PISCC · <strong>F11:</strong> Apoyo técnico a ediles, JAC y líderes.
+                </td>
+                <td data-label="Tareas profesionales">
+                  <em>Zonas priorizadas</em> (OACYS) · <em>Frentes de seguridad</em> (Tecnología) · <em>Referenciación normativa</em> (Gestión administrativa).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Orden público y protección (CP3)</th>
+                <td data-label="Funciones Jefe">
+                  <strong>F3:</strong> Estrategias para conservar el orden público · <strong>F4:</strong> Coordinar con autoridades civiles, militares y de policía · <strong>F10:</strong> Enlace con fuerza pública, CTI, Fiscalía, Control Físico y Movilidad · <strong>F12 (parcial):</strong> Dirigir el CP3.
+                </td>
+                <td data-label="Tareas profesionales">
+                  <span class="tag-code">1 Prof. Esp. 222-10 (CP3)</span> Funcionamiento del CP3, comité de seguimiento, estadísticas de población trasladada y capacitación del personal.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Tecnología, CMCV y Observatorio OACYS</th>
+                <td data-label="Funciones Jefe">
+                  <strong>F6:</strong> Dirigir y supervisar el Observatorio OACYS · <strong>F8:</strong> Supervisar medios tecnológicos para prevención del delito · <strong>F12 (parcial):</strong> Dirigir el CMCV.
+                </td>
+                <td data-label="Tareas profesionales">
+                  <span class="tag-code">2 Prof. Univ. 219-07 (OACYS)</span> Comités de análisis y secretaría técnica, boletines, evaluación de impacto, censos/caracterizaciones, zonas priorizadas.<br>
+                  <span class="tag-code">1 Prof. Univ. 219-07 (Tecnología)</span> Alarmas comunitarias, georreferenciación, conceptos HW/SW, frentes de seguridad, informes del CMCV y línea 123.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Recursos, convenios y gestión administrativa</th>
+                <td data-label="Funciones Jefe">
+                  <strong>F2:</strong> Gestionar recursos para programas de orden público y seguridad · <strong>F13:</strong> Demás funciones asignadas.
+                </td>
+                <td data-label="Tareas profesionales">
+                  <span class="tag-code">1 Prof. Univ. 219-07 (Admin.)</span> PQRS, convenios y comodatos, referenciación normativa, FONSET, MECI y calidad.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-footer-bar">
+        <span>Secretaría de Seguridad y Convivencia Ciudadana · Villavicencio</span>
+        <span>Fuente: Manual de Funciones vigente (Decreto 1000-24-015 de 2023)</span>
+      </div>
+    </section>
+
+    <!-- LÁMINA 4: QUÉ CAMBIA CON LA PROPUESTA -->
+    <section class="slide" data-slide="4" data-title="Qué cambia con la Propuesta de Proyecto" hidden aria-label="Lámina 4: Qué cambia con la Propuesta">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">3. Comparativa Estructural</span>
+          <h2 class="slide-title">Qué cambia con la transformación: de Oficina a Secretaría de Despacho</h2>
+          <p class="slide-lead">La propuesta reordena con precisión las funciones y cargos existentes sin duplicar competencias: cada función F1–F13 y cada tarea profesional queda asignada a una sola dependencia.</p>
+        </div>
+        <span class="slide-num-badge">Lámina 4 de 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-cambio">
+          <table class="responsive-stack">
+            <caption id="cap-cambio">Comparativa punto a punto entre la Oficina actual y la nueva Secretaría</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dimensión</th>
+                <th scope="col">Oficina Actual (Alta Consejería)</th>
+                <th scope="col">Nueva Secretaría de Seguridad y Convivencia Ciudadana</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Nivel institucional y mando</th>
+                <td data-label="Actual">Oficina asesora-coordinadora con 1 Jefe de Oficina (<span class="tag-code">006-02</span>).</td>
+                <td data-label="Propuesta">Secretaría de Despacho bajo el Alcalde. Se suprime el <span class="tag-code">006-02</span> y se crean 4 directivos: 1 Secretario (<span class="tag-code">020</span>) + 3 Directores (<span class="tag-code">009</span>).</td>
+              </tr>
+              <tr>
+                <th scope="row">Autonomía del gasto y FONSET</th>
+                <td data-label="Actual">Gestión de recursos y convenios dentro de límites de oficina asesora.</td>
+                <td data-label="Propuesta"><strong>Autonomía plena para ordenar el gasto</strong> y administrar el FONSET, cofinanciación y comodatos, apalancada en los rubros disponibles de la oficina.</td>
+              </tr>
+              <tr>
+                <th scope="row">Soporte administrativo</th>
+                <td data-label="Actual">Disperso entre F2 del Jefe y el Prof. 219-07 administrativo.</td>
+                <td data-label="Propuesta">Centralizado en un <strong>Grupo Interno de Trabajo</strong> adscrito al Despacho (sin crear una 4.ª dirección ni otro cargo directivo).</td>
+              </tr>
+              <tr>
+                <th scope="row">Separación de cruces operativos</th>
+                <td data-label="Actual">Tecnología atendía frentes de seguridad; OACYS definía zonas priorizadas; Admin hacía referenciación de buenas prácticas.</td>
+                <td data-label="Propuesta"><strong>Prevención</strong> asume frentes de seguridad, zonas priorizadas y referenciación de buenas prácticas; <strong>Tecnología</strong> concentra infraestructura (CMCV/cámaras/alarmas) y análisis (OACYS); <strong>Orden Público</strong> consolida fuerza pública, consejos y <strong>CP3</strong>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Ubicación del equipo actual</th>
+                <td data-label="Actual">5 profesionales adscritos en bloque general a la Oficina.</td>
+                <td data-label="Propuesta">Los <strong>5 cargos profesionales se trasladan</strong> (1 Despacho, 1 Orden Público, 3 Tecnología/Análisis). <strong>Prevención</strong> inicia con 0 trasladados y se dota vía estudio técnico.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-footer-bar">
+        <span>Secretaría de Seguridad y Convivencia Ciudadana · Villavicencio</span>
+        <span>Regla de diseño: una sola dependencia responsable por cada función</span>
+      </div>
+    </section>
+
+    <!-- LÁMINA 5: BENEFICIOS CONCRETOS -->
+    <section class="slide" data-slide="5" data-title="Beneficios de la Transformación" hidden aria-label="Lámina 5: Beneficios de la Transformación">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">4. Valor Agregado</span>
+          <h2 class="slide-title">¿Existe un beneficio real con la transformación? Sí, en cinco frentes</h2>
+          <p class="slide-lead">El paso a Secretaría de Despacho resuelve cuellos de botella reales de capacidad jurídica, financiera y operativa del equipo sin inflar innecesariamente la estructura administrativa.</p>
+        </div>
+        <span class="slide-num-badge">Lámina 5 de 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-5">
+          <article class="card card-accent-navy">
+            <span class="benefit-num" aria-hidden="true">1</span>
+            <h3>Coherencia jurídica y respaldo</h3>
+            <p>Alinea la naturaleza formal de la entidad con las funciones reales de alto impacto que ya ejecuta hoy.</p>
+          </article>
+          <article class="card card-accent-blue">
+            <span class="benefit-num" aria-hidden="true">2</span>
+            <h3>Ordenación directa del gasto</h3>
+            <p>Agiliza la ejecución del <strong>FONSET</strong>, convenios y comodatos con fuerza pública aprovechando los rubros sólidos de la oficina.</p>
+          </article>
+          <article class="card card-accent-teal">
+            <span class="benefit-num" aria-hidden="true">3</span>
+            <h3>Especialización sin duplicidades</h3>
+            <p>Separa prevención comunitaria, orden público y analítica/tecnología bajo direcciones con línea de mando clara.</p>
+          </article>
+          <article class="card card-accent-amber">
+            <span class="benefit-num" aria-hidden="true">4</span>
+            <h3>Austeridad en lo administrativo</h3>
+            <p>Resuelve contratación, PQRS, MECI y FONSET mediante un <strong>Grupo Interno</strong> en el Despacho, evitando crear una 4.ª dirección.</p>
+          </article>
+          <article class="card card-accent-indigo">
+            <span class="benefit-num" aria-hidden="true">5</span>
+            <h3>Decisiones basadas en evidencia</h3>
+            <p>Integra CMCV, 123 y OACYS para medir impacto en delitos y orientar las zonas priorizadas y consejos de seguridad.</p>
+          </article>
+        </div>
+
+        <div class="callout-box">
+          <strong>Condición habilitante del proyecto:</strong> Al contar la oficina con buenos rubros para proyectar viabilidad fiscal, el reto técnico clave consiste en definir mediante el <strong>estudio técnico (Ley 909 de 2004)</strong> la creación o reasignación del equipo profesional para la nueva Dirección de Política Pública, Prevención y Convivencia.
+        </div>
+      </div>
+      <div class="slide-footer-bar">
+        <span>Secretaría de Seguridad y Convivencia Ciudadana · Villavicencio</span>
+        <span>Beneficio directo para la gestión territorial y la operación del equipo</span>
+      </div>
+    </section>
+
+    <!-- LÁMINA 6: ORGANIGRAMA ESTRUCTURAL -->
+    <section class="slide" data-slide="6" data-title="Organigrama Estructural Propuesto" hidden aria-label="Lámina 6: Organigrama Estructural">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">5. Arquitectura Orgánica</span>
+          <h2 class="slide-title">Organigrama estructural y flujo de articulación de la Secretaría</h2>
+          <p class="slide-lead">Un Despacho del Secretario (<span class="tag-code">020</span>), un Grupo Interno administrativo/financiero adscrito y tres Direcciones especializadas (<span class="tag-code">009</span>), con el CP3 confirmado en Orden Público.</p>
+        </div>
+        <span class="slide-num-badge">Lámina 6 de 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="org-diagram-wrap">
+          <svg class="org-diagram-svg" viewBox="0 0 960 415" role="img" aria-labelledby="org-svg-title org-svg-desc">
+            <title id="org-svg-title">Organigrama propuesto de la Secretaría de Seguridad y Convivencia Ciudadana</title>
+            <desc id="org-svg-desc">Alcalde en la cima; debajo el Despacho del Secretario código 020 conectado lateralmente al Grupo Interno de Gestión Administrativa y Financiera con 1 profesional 219-07; debajo tres direcciones código 009: Política Pública, Prevención y Convivencia con 0 cargos trasladados, Orden Público y Coordinación Interinstitucional con CP3 y 1 profesional 222-10, y Tecnología, Información y Análisis del Delito con 3 profesionales 219-07.</desc>
+
+            <!-- Connectors -->
+            <line x1="390" y1="62" x2="390" y2="96" stroke="#475569" stroke-width="2.5"/>
+            <line x1="560" y1="138" x2="628" y2="138" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6 5"/>
+            <line x1="390" y1="180" x2="390" y2="212" stroke="#475569" stroke-width="2.5"/>
+            <line x1="160" y1="212" x2="800" y2="212" stroke="#475569" stroke-width="2.5"/>
+            <line x1="160" y1="212" x2="160" y2="236" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="480" y1="212" x2="480" y2="236" stroke="#92400e" stroke-width="2.5"/>
+            <line x1="800" y1="212" x2="800" y2="236" stroke="#1d4ed8" stroke-width="2.5"/>
+
+            <!-- Alcalde -->
+            <rect x="250" y="12" width="280" height="50" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+            <text x="390" y="34" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Alcalde Municipal</text>
+            <text x="390" y="51" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">Primera autoridad de policía</text>
+
+            <!-- Despacho -->
+            <rect x="220" y="96" width="340" height="84" rx="12" fill="#0f2744" stroke="#1d4ed8" stroke-width="2.5"/>
+            <text x="390" y="122" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Despacho del Secretario (Cód. 020)</text>
+            <text x="390" y="142" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#dbeafe">Seguridad y Convivencia Ciudadana</text>
+            <text x="390" y="164" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#93c5fd">Política general · Consejos · Ordenación del gasto (FONSET)</text>
+
+            <!-- Grupo Interno -->
+            <rect x="628" y="94" width="316" height="88" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="786" y="117" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#0f2744">Grupo Interno: Gestión Admin. y Financiera</text>
+            <text x="786" y="135" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">Adscrito al Despacho (sin cargo directivo)</text>
+            <text x="786" y="153" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">FONSET · Convenios · Contratación · PQRS · MECI</text>
+            <text x="786" y="171" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">Planta: 1 Prof. Univ. 219-07 trasladado</text>
+
+            <!-- Dir 1 -->
+            <rect x="16" y="236" width="288" height="164" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+            <rect x="16" y="236" width="288" height="44" rx="10" fill="#0f766e"/>
+            <text x="160" y="255" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">1. Dir. Política Pública,</text>
+            <text x="160" y="271" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Prevención y Convivencia (009)</text>
+            <text x="30" y="298" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">• PISCC y prevención del delito</text>
+            <text x="30" y="316" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">• Ediles, JAC y frentes de seguridad</text>
+            <text x="30" y="334" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">• Derechos civiles y zonas priorizadas</text>
+            <text x="30" y="352" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">• Referenciación de buenas prácticas</text>
+            <text x="30" y="384" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0f766e">Planta: 0 trasladados (define estudio técnico)</text>
+
+            <!-- Dir 2 -->
+            <rect x="336" y="236" width="288" height="164" rx="12" fill="#fffbeb" stroke="#92400e" stroke-width="2.2"/>
+            <rect x="336" y="236" width="288" height="44" rx="10" fill="#92400e"/>
+            <text x="480" y="255" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">2. Dir. Orden Público y</text>
+            <text x="480" y="271" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Coord. Interinstitucional (009)</text>
+            <text x="350" y="298" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">• Estrategias de orden público</text>
+            <text x="350" y="316" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">• Enlace Fuerza Pública, CTI, Fiscalía,</text>
+            <text x="358" y="332" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">Movilidad y Control Físico</text>
+            <text x="350" y="350" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#78350f">• CP3: operación y estadística a OACYS</text>
+            <text x="350" y="366" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">• Insumos a consejos de seguridad</text>
+            <text x="350" y="387" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#92400e">Planta: 1 Prof. Esp. 222-10 trasladado</text>
+
+            <!-- Dir 3 -->
+            <rect x="656" y="236" width="288" height="164" rx="12" fill="#eef2ff" stroke="#1d4ed8" stroke-width="2.2"/>
+            <rect x="656" y="236" width="288" height="44" rx="10" fill="#1d4ed8"/>
+            <text x="800" y="255" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">3. Dir. Tecnología, Información</text>
+            <text x="800" y="271" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">y Análisis del Delito (009)</text>
+            <text x="670" y="298" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">• Centro de Mando (CMCV) y Línea 123</text>
+            <text x="670" y="316" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">• Cámaras, alarmas y conceptos HW/SW</text>
+            <text x="670" y="334" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">• Observatorio OACYS y georreferenciación</text>
+            <text x="670" y="352" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">• Evaluación de impacto, censos y encuestas</text>
+            <text x="670" y="384" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">Planta: 3 Prof. Univ. 219-07 (2 OACYS + 1 Tec.)</text>
+          </svg>
+        </div>
+        <div class="callout-box">
+          <strong>Articulación transversal:</strong> Tecnología y Análisis (OACYS) recibe la estadística del CP3 desde Orden Público, evalúa impacto y entrega análisis de zonas priorizadas a Prevención e insumos de seguimiento al Despacho y a Orden Público.
+        </div>
+      </div>
+      <div class="slide-footer-bar">
+        <span>Secretaría de Seguridad y Convivencia Ciudadana · Villavicencio</span>
+        <span>Códigos de denominación según Decreto 785 de 2005</span>
+      </div>
+    </section>
+
+    <!-- LÁMINA 7: RAMIFICACIÓN FUNCIONAL PARTE 1 -->
+    <section class="slide" data-slide="7" data-title="Ramificación de Funciones: Despacho y Prevención" hidden aria-label="Lámina 7: Funciones Despacho y Prevención">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">6. Ramificación de Funciones (1/2)</span>
+          <h2 class="slide-title">Despacho del Secretario, Grupo Interno y Dirección de Prevención</h2>
+          <p class="slide-lead">Cada función se asigna a una sola unidad, indicando entre paréntesis la función del manual actual (F1–F13) o el cargo profesional de origen.</p>
+        </div>
+        <span class="slide-num-badge">Lámina 7 de 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <article class="card card-accent-navy">
+            <h3>Despacho del Secretario (Cód. 020) + Grupo Interno</h3>
+            <p><strong>Eje:</strong> Dirección política, secretarías técnicas superiores, ordenación del gasto y soporte administrativo.</p>
+            <ul class="compact-list">
+              <li>Dirigir, coordinar y evaluar la política de seguridad y convivencia del municipio bajo la autoridad del Alcalde <em>(Propósito)</em>.</li>
+              <li>Ejercer la <strong>secretaría técnica</strong> del Consejo Municipal de Seguridad y del Comité Territorial de Orden Público.</li>
+              <li><strong>Ordenar el gasto y administrar el FONSET</strong> <em>(F2)</em>.</li>
+              <li>Gestionar cofinanciación (nacional, departamental y cooperación); suscribir y hacer seguimiento a convenios y comodatos con fuerza pública <em>(F2; Prof. 219-07 admin.)</em>.</li>
+              <li>Atender PQRS, requerimientos de entes de control y el sistema MECI y de calidad <em>(Prof. 219-07 admin.)</em>.</li>
+              <li>Las demás asignadas por el Alcalde acordes con su naturaleza <em>(F13)</em>.</li>
+            </ul>
+            <p><strong>Grupo Interno de Gestión Administrativa y Financiera:</strong> opera FONSET, convenios, contratación, PQRS, MECI y soporte normativo interno sin crear un cargo directivo adicional.</p>
+          </article>
+
+          <article class="card card-accent-teal">
+            <h3>Dir. Política Pública, Prevención y Convivencia (Cód. 009)</h3>
+            <p><strong>Propósito:</strong> Diseñar y ejecutar la política de prevención del delito y la violencia y fortalecer la convivencia con participación comunitaria.</p>
+            <ul class="compact-list">
+              <li>Formular, implementar, hacer seguimiento y evaluar el <strong>PISCC</strong>, articulado con Política Nacional y Plan de Desarrollo <em>(F9)</em>.</li>
+              <li>Formular planes, programas y proyectos de prevención de delitos y comportamientos contrarios a la convivencia <em>(F1, F5)</em>.</li>
+              <li>Promover participación comunitaria: apoyo técnico a <strong>ediles, JAC y líderes</strong> en proyectos de seguridad <em>(F11)</em>.</li>
+              <li>Conformar, capacitar y acompañar los <strong>frentes de seguridad y redes comunitarias</strong> con la Policía <em>(antes Prof. 219-07 tecnología)</em>.</li>
+              <li>Promover y proteger derechos civiles, garantías sociales y salvaguarda de vida, honra y bienes <em>(F7)</em>.</li>
+              <li>Diseñar intervenciones focalizadas en <strong>zonas priorizadas</strong> por el PISCC con base en análisis del OACYS <em>(antes Prof. 219-07 OACYS)</em>.</li>
+              <li>Hacer <strong>referenciación de buenas prácticas y normas de seguridad</strong> de otras ciudades para adaptarlas al municipio <em>(antes Prof. 219-07 admin.)</em>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="slide-footer-bar">
+        <span>Secretaría de Seguridad y Convivencia Ciudadana · Villavicencio</span>
+        <span>Deslinde: Grupo Interno atiende gestión interna; Prevención lidera referenciación de política pública</span>
+      </div>
+    </section>
+
+    <!-- LÁMINA 8: RAMIFICACIÓN FUNCIONAL PARTE 2 -->
+    <section class="slide" data-slide="8" data-title="Ramificación de Funciones: Orden Público y Tecnología" hidden aria-label="Lámina 8: Funciones Orden Público y Tecnología">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">6. Ramificación de Funciones (2/2)</span>
+          <h2 class="slide-title">Dirección de Orden Público y Dirección de Tecnología y Análisis</h2>
+          <p class="slide-lead">Separación clara entre la coordinación operativa interinstitucional (con CP3 incluido) y el ecosistema tecnológico y analítico de la Secretaría.</p>
+        </div>
+        <span class="slide-num-badge">Lámina 8 de 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <article class="card card-accent-amber">
+            <h3>Dir. Orden Público y Coord. Interinstitucional (Cód. 009)</h3>
+            <p><strong>Propósito:</strong> Coordinar con organismos de seguridad y justicia la preservación del orden público y operar los servicios de protección a personas.</p>
+            <ul class="compact-list">
+              <li>Diseñar y ejecutar estrategias y medidas para conservar el orden público y la seguridad <em>(F3)</em>.</li>
+              <li>Coordinar con autoridades civiles, militares y de policía las actividades de preservación del orden público <em>(F4)</em>.</li>
+              <li>Servir de <strong>enlace y coordinación</strong> con fuerza pública, Policía, CTI, Fiscalía, Control Físico, Movilidad y demás autoridades <em>(F10)</em>.</li>
+              <li>Organizar y coordinar el funcionamiento del <strong>CP3</strong>, su comité de seguimiento, protocolos y capacitación del personal <em>(F12 parcial; Prof. 222-10)</em>.</li>
+              <li>Recopilar y analizar la <strong>estadística de población trasladada al CP3</strong> y remitirla al Observatorio OACYS <em>(Prof. 222-10)</em>.</li>
+              <li>Preparar insumos y hacer seguimiento a compromisos de consejos de seguridad y comités de orden público.</li>
+            </ul>
+          </article>
+
+          <article class="card card-accent-indigo">
+            <h3>Dir. Tecnología, Información y Análisis del Delito (Cód. 009)</h3>
+            <p><strong>Propósito:</strong> Administrar los sistemas tecnológicos de seguridad y producir la información y el análisis que soportan las decisiones de la Secretaría.</p>
+            <ul class="compact-list">
+              <li>Dirigir el funcionamiento del <strong>CMCV</strong> y su articulación con la <strong>línea 123</strong> <em>(F12 parcial; Prof. 219-07 tecnología)</em>.</li>
+              <li>Dirigir y supervisar operación y mantenimiento de medios tecnológicos: <strong>cámaras, alarmas comunitarias</strong> y demás equipos <em>(F8; Prof. 219-07 tecnología)</em>.</li>
+              <li>Dirigir el <strong>Observatorio OACYS</strong>: recolección, análisis y publicación de información cuali/cuantitativa, boletines y secretaría técnica de comités <em>(F6; Prof. 219-07 OACYS)</em>.</li>
+              <li>Administrar el sistema de <strong>georreferenciación y cartografía del delito</strong> <em>(Prof. 219-07 tecnología)</em>.</li>
+              <li>Evaluar periódicamente el <strong>impacto de las medidas</strong> sobre homicidios y delitos de mayor impacto <em>(Prof. 219-07 OACYS)</em>.</li>
+              <li>Realizar <strong>censos, encuestas y caracterizaciones</strong> como insumo de política pública <em>(Prof. 219-07 OACYS)</em>.</li>
+              <li>Emitir <strong>conceptos técnicos</strong> para adquirir hardware, software y tecnología de seguridad <em>(Prof. 219-07 tecnología)</em>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="slide-footer-bar">
+        <span>Secretaría de Seguridad y Convivencia Ciudadana · Villavicencio</span>
+        <span>Nota: Alarmas (hardware/mantenimiento) en Tecnología; Frentes de seguridad (comunidad) en Prevención</span>
+      </div>
+    </section>
+
+    <!-- LÁMINA 9: TRANSICIÓN DEL EQUIPO Y PLANTA -->
+    <section class="slide" data-slide="9" data-title="Transición del Equipo y Planta de Personal" hidden aria-label="Lámina 9: Transición del Equipo y Planta">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">7. Equipo Humano y Planta</span>
+          <h2 class="slide-title">Dónde queda cada cargo del equipo actual y qué empleos se crean</h2>
+          <p class="slide-lead">La propuesta reubica íntegramente los 5 cargos profesionales actuales, suprime el cargo de Jefe de Oficina (<span class="tag-code">006-02</span>) y proyecta 4 cargos directivos bajo el Decreto 785 de 2005.</p>
+        </div>
+        <span class="slide-num-badge">Lámina 9 de 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-planta">
+          <table class="responsive-stack">
+            <caption id="cap-planta">Distribución de los 5 cargos actuales trasladados y cargos nuevos propuestos</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dependencia en la Secretaría</th>
+                <th scope="col">Cargos actuales que se trasladan (5)</th>
+                <th scope="col">Cargos nuevos requeridos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Despacho + Grupo Interno Administrativo y Financiero</th>
+                <td data-label="Cargos trasladados"><span class="tag-code">1 Prof. Univ. 219-07</span> (gestión administrativa y FONSET)</td>
+                <td data-label="Cargos nuevos"><span class="tag-code">1 Secretario de Despacho · cód. 020</span><br><em>(Se suprime Jefe de Oficina 006-02)</em></td>
+              </tr>
+              <tr>
+                <th scope="row">Dir. Política Pública, Prevención y Convivencia</th>
+                <td data-label="Cargos trasladados"><strong>Ninguno (0 trasladados)</strong></td>
+                <td data-label="Cargos nuevos"><span class="tag-code">1 Director · cód. 009</span> + profesionales en política pública y trabajo comunitario (por creación o reasignación).</td>
+              </tr>
+              <tr>
+                <th scope="row">Dir. Orden Público y Coord. Interinstitucional</th>
+                <td data-label="Cargos trasladados"><span class="tag-code">1 Prof. Esp. 222-10</span> (CP3)</td>
+                <td data-label="Cargos nuevos"><span class="tag-code">1 Director · cód. 009</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Dir. Tecnología, Información y Análisis del Delito</th>
+                <td data-label="Cargos trasladados"><span class="tag-code">2 Prof. Univ. 219-07</span> (OACYS) + <span class="tag-code">1 Prof. Univ. 219-07</span> (Tecnología)</td>
+                <td data-label="Cargos nuevos"><span class="tag-code">1 Director · cód. 009</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <article class="card card-accent-blue">
+            <h3>Criterio de nomenclatura y grados salariales</h3>
+            <p>Los códigos de denominación siguen el <strong>Decreto 785 de 2005</strong>; los grados salariales específicos los fija el estudio técnico de planta.</p>
+          </article>
+          <article class="card card-accent-teal">
+            <h3>Definición clave para Prevención y Convivencia</h3>
+            <p>Al quedar sin personal de planta trasladado, el estudio técnico definirá si se crean nuevos empleos profesionales o se reasignan cargos desde otras dependencias.</p>
+          </article>
+        </div>
+      </div>
+      <div class="slide-footer-bar">
+        <span>Secretaría de Seguridad y Convivencia Ciudadana · Villavicencio</span>
+        <span>Balance neto de planta actual: 5 de 5 profesionales conservados y especializados</span>
+      </div>
+    </section>
+
+    <!-- LÁMINA 10: MARCO JURÍDICO Y RUTA DE IMPLEMENTACIÓN -->
+    <section class="slide" data-slide="10" data-title="Base Jurídica, Fiscal y Ruta de Implementación" hidden aria-label="Lámina 10: Base Jurídica y Ruta">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">8. Viabilidad Jurídica y Fiscal</span>
+          <h2 class="slide-title">Ruta legal del proyecto de acuerdo y respaldo financiero</h2>
+          <p class="slide-lead">La transformación sigue una secuencia normativa en dos actos: primero Acuerdo del Concejo Municipal (estructura y funciones) y luego Decreto del Alcalde (planta, manual y escala).</p>
+        </div>
+        <span class="slide-num-badge">Lámina 10 de 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <article class="card card-accent-navy">
+            <h3>Etapa 1: Acuerdo del Concejo Municipal</h3>
+            <ul class="compact-list">
+              <li><strong>Competencia del Concejo:</strong> Determinar la estructura de la administración municipal y las funciones de sus dependencias (<strong>Art. 313, num. 6, C.P.</strong>).</li>
+              <li><strong>Iniciativa exclusiva del Alcalde:</strong> Por modificar la estructura administrativa municipal (<strong>Art. 71, Ley 136 de 1994</strong>).</li>
+              <li><strong>Marco sectorial sustento:</strong> Ley 1801 de 2016 (Código de Policía), Ley 62 de 1993, Ley 418 de 1997 y Decreto 399 de 2011 (FONSET y Consejos de Seguridad).</li>
+            </ul>
+          </article>
+          <article class="card card-accent-blue">
+            <h3>Etapa 2: Decreto del Alcalde y Requisitos Previos</h3>
+            <ul class="compact-list">
+              <li><strong>Planta y manual:</strong> Aprobado el Acuerdo, el Alcalde crea los empleos, fija escala y ajusta el manual de funciones (<strong>Art. 315, num. 7, C.P.</strong>).</li>
+              <li><strong>Estudio técnico obligatorio:</strong> Sustenta la modificación de planta y cargos de Prevención (<strong>Art. 46, Ley 909 de 2004</strong>).</li>
+              <li><strong>Impacto fiscal y límites:</strong> Análisis compatible con el MFMP (<strong>Art. 7, Ley 819 de 2003</strong>), concepto de Hacienda y límites de <strong>Ley 617 de 2000</strong>.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout-box">
+          <strong>Respaldo presupuestal y siguiente paso:</strong> La oficina cuenta con rubros sólidos que permiten proyectar la disponibilidad fiscal necesaria para los cuatro cargos directivos. Antes de radicar el proyecto de acuerdo ante el Concejo, se debe verificar la vigencia textual de las citas normativas y consolidar el estudio técnico junto con el concepto de la Secretaría de Hacienda.
+        </div>
+      </div>
+      <div class="slide-footer-bar">
+        <span>Secretaría de Seguridad y Convivencia Ciudadana · Villavicencio</span>
+        <span>Cierre de Presentación de Propuesta de Proyecto</span>
+      </div>
+    </section>
+
+    <!-- SPEAKER NOTES PANEL (toggleable, non-modal) -->
+    <aside id="speaker-notes-panel" class="notes-panel" hidden aria-labelledby="notes-heading">
+      <h3 id="notes-heading">Guion de exposición — Lámina <span id="notes-slide-num">1</span></h3>
+      <p id="notes-text"></p>
+    </aside>
+  </main>
+
+  <footer class="deck-footer-nav">
+    <div class="deck-footer-inner">
+      <nav aria-label="Controles de láminas" class="nav-controls">
+        <button type="button" class="btn-nav" id="btn-prev" aria-disabled="true">← Anterior</button>
+        <div class="slide-pills" id="slide-pills"></div>
+        <button type="button" class="btn-nav" id="btn-next">Siguiente →</button>
+      </nav>
+      <p class="kbd-hint">Atajos: flechas ← / → para navegar · tecla N para notas · tecla I para índice</p>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL DIALOG FOR SLIDE OVERVIEW -->
+  <dialog id="overview-dialog" aria-labelledby="overview-title">
+    <div class="dialog-head">
+      <h2 id="overview-title">Índice de láminas — Propuesta de Proyecto</h2>
+      <button type="button" class="btn-nav" id="btn-close-overview">Cerrar</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </dialog>
+
+  <script>
+    (() => {
+      const notesBySlide = {
+        1: "Abrir presentando esta propuesta de proyecto al equipo de la Alta Consejería. Aclarar desde el inicio que el objetivo es mostrar cómo evoluciona nuestra oficina hacia la Secretaría de Seguridad y Convivencia Ciudadana y dónde queda cada función y cargo actual.",
+        2: "Enfatizar una realidad que todo el equipo vive: formalmente somos una oficina asesora (006-02), pero ejecutamos PISCC, CMCV, OACYS, CP3, FONSET y articulación con fuerza pública. La propuesta busca darle soporte jurídico, autonomía de gasto y estructura real a ese trabajo.",
+        3: "Recorrer brevemente el Decreto 1000-24-015 de 2023 (p. 138 y pp. 162, 264, 266, 268). Hoy 13 funciones directivas y 22 tareas en 5 cargos profesionales convergen sobre una sola jefatura sin divisiones formales.",
+        4: "Mostrar exactamente qué cambia: pasamos de una estructura plana a un Despacho (020) con Grupo Interno Administrativo y 3 Direcciones (009). Destacar cómo se limpian los cruces (por ejemplo, frentes de seguridad pasa a Prevención y las alarmas/cámaras quedan en Tecnología).",
+        5: "Resumir en cinco puntos por qué conviene el cambio: coherencia institucional, autonomía para ordenar el gasto del FONSET, especialización sin duplicidades, contención de burocracia directiva con el Grupo Interno, y decisiones guiadas por datos del OACYS.",
+        6: "Presentar el organigrama definitivo: Despacho (020) arriba, Grupo Interno lateral para lo administrativo/FONSET, y tres direcciones (009). Recalcar que el CP3 se mantiene en Orden Público y alimenta con datos al OACYS.",
+        7: "Detallar Despacho + Grupo Interno (que asume gestión contractual/administrativa interna sin crear una 4.ª dirección) y Dirección de Política Pública, Prevención y Convivencia (PISCC, ediles/JAC, frentes de seguridad, zonas priorizadas y referenciación de buenas prácticas).",
+        8: "Detallar Orden Público (estrategias, enlace fuerza pública/justicia/movilidad/control físico, seguimiento a consejos y CP3) y Tecnología, Información y Análisis (CMCV, línea 123, cámaras/alarmas, OACYS, georreferenciación, evaluación de impacto, censos y conceptos técnicos).",
+        9: "Dar tranquilidad y claridad al equipo sobre la planta: los 5 cargos profesionales actuales permanecen y se reubican según su especialidad. El único frente sin cargos trasladados es Prevención y Convivencia, cuya dotación se definirá en el estudio técnico.",
+        10: "Cerrar explicando la ruta institucional: primero Acuerdo del Concejo (iniciativa exclusiva del Alcalde) y luego Decreto de planta/manual. Subrayar que la oficina cuenta con buenos rubros para proyectar disponibilidad fiscal, acompañando el proceso con estudio técnico (Ley 909) y concepto de Hacienda (Ley 819)."
+      };
+
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 1;
+
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const pillsWrap = document.getElementById('slide-pills');
+      const btnNotes = document.getElementById('btn-notes');
+      const notesPanel = document.getElementById('speaker-notes-panel');
+      const notesSlideNum = document.getElementById('notes-slide-num');
+      const notesText = document.getElementById('notes-text');
+      const btnOverview = document.getElementById('btn-overview');
+      const overviewDialog = document.getElementById('overview-dialog');
+      const overviewGrid = document.getElementById('overview-grid');
+      const btnCloseOverview = document.getElementById('btn-close-overview');
+      const btnPrint = document.getElementById('btn-print');
+      const announcer = document.getElementById('live-announcer');
+
+      const pillButtons = [];
+      slides.forEach((slide, idx) => {
+        const num = idx + 1;
+        const title = slide.dataset.title || `Lámina ${num}`;
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'pill-btn';
+        pill.textContent = String(num);
+        pill.setAttribute('aria-label', `Ir a lámina ${num}: ${title}`);
+        pill.addEventListener('click', () => goTo(num));
+        pillsWrap.appendChild(pill);
+        pillButtons.push(pill);
+
+        const ovBtn = document.createElement('button');
+        ovBtn.type = 'button';
+        ovBtn.className = 'overview-item';
+        const ovStrong = document.createElement('strong');
+        ovStrong.textContent = `Lámina ${num} de ${total}`;
+        const ovSpan = document.createElement('span');
+        ovSpan.textContent = title;
+        ovBtn.append(ovStrong, ovSpan);
+        ovBtn.addEventListener('click', () => {
+          overviewDialog.close();
+          goTo(num);
+        });
+        overviewGrid.appendChild(ovBtn);
+      });
+
+      function goTo(target, animate = true) {
+        const nextNum = Math.max(1, Math.min(total, target));
+        current = nextNum;
+
+        slides.forEach((slide, idx) => {
+          const isCurrent = idx + 1 === current;
+          slide.hidden = !isCurrent;
+          slide.classList.toggle('is-active', isCurrent);
+          slide.classList.toggle('is-animating', isCurrent && animate);
+        });
+
+        pillButtons.forEach((pill, idx) => {
+          if (idx + 1 === current) {
+            pill.setAttribute('aria-current', 'step');
+          } else {
+            pill.removeAttribute('aria-current');
+          }
+        });
+
+        btnPrev.setAttribute('aria-disabled', String(current === 1));
+        btnNext.setAttribute('aria-disabled', String(current === total));
+
+        notesSlideNum.textContent = String(current);
+        notesText.textContent = notesBySlide[current] || '';
+
+        const activeTitle = slides[current - 1].dataset.title || `Lámina ${current}`;
+        announcer.textContent = `Lámina ${current} de ${total}: ${activeTitle}`;
+      }
+
+      btnPrev.addEventListener('click', () => {
+        if (current > 1) goTo(current - 1);
+      });
+
+      btnNext.addEventListener('click', () => {
+        if (current < total) goTo(current + 1);
+      });
+
+      btnNotes.addEventListener('click', () => {
+        const willOpen = notesPanel.hidden;
+        notesPanel.hidden = !willOpen;
+        btnNotes.setAttribute('aria-expanded', String(willOpen));
+      });
+
+      btnOverview.addEventListener('click', () => {
+        overviewDialog.showModal();
+      });
+
+      btnCloseOverview.addEventListener('click', () => {
+        overviewDialog.close();
+      });
+
+      btnPrint.addEventListener('click', () => {
+        window.print();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (overviewDialog.open) return;
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          if (current < total) {
+            e.preventDefault();
+            goTo(current + 1);
+          }
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          if (current > 1) {
+            e.preventDefault();
+            goTo(current - 1);
+          }
+        } else if (e.key === 'n' || e.key === 'N') {
+          btnNotes.click();
+        } else if (e.key === 'i' || e.key === 'I') {
+          overviewDialog.showModal();
+        }
+      });
+
+      goTo(1, false);
+    })();
+  </script>
+</body>
+</html>
